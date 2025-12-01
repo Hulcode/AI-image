@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="stylesheet" href="csss/all.min.css" />
+    <link rel="stylesheet" href="csss/main.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <title>Ai generat</title>
+  </head>
+  <body class="flex justify-center items-center min-h-screen p-4">
+    <div class="container w-4/6 p-8 rounded-3xl">
+      <!-- header -->
+      <header class="header flex items-center justify-between">
+        <div class="logo-wrapper">
+          <div class="logo h-20 w-20 justify-center mb-3 flex-shrink-0">
+            <img src="ChatGPT Image Sep 16, 2025, 01_19_50 PM.png" alt="logo" />
+          </div>
+          <h1 class="font-bold text-3xl" data-i18n="title">
+            Ai Image Generator
+          </h1>
+        </div>
+        <div class="btns flex gap-1">
+          <button
+            class="toggle-theme h-11 w-11 rounded-full text-base flex items-center justify-center flex-shrink-0"
+          >
+            <i class="fa-solid fa-moon"></i>
+          </button>
+          <button
+            class="toggle-lang h-11 w-11 rounded-full text-base flex items-center justify-center flex-shrink-0"
+          >
+            <i class="fa-solid fa-language"></i>
+          </button>
+        </div>
+      </header>
+      <!-- header -->
+      <div class="main-content mt-9 mr-0 ml-1">
+        <form action="#" class="prompt-form">
+          <div class="prompt-container w-full mb-5 relative">
+            <textarea
+              data-i18n-placeholder="promptPlaceholder"
+              placeholder="Describe your imagination in detail"
+              class="prompt-area w-full leading-relaxed"
+              required
+              autofocus
+            ></textarea>
+            <button
+              class="prompt-btn absolute right-4 bottom-4 h-9 w-9 rounded-full opacity-80"
+              type="button"
+            >
+              <i class="fa-solid fa-dice"></i>
+            </button>
+          </div>
+          <div class="prompt-customise grid gap-4">
+            <div class="selects">
+              <select
+                class="custom-select w-full h-full appearance-none"
+                required
+                id="model-select"
+              >
+                <option value="" selected disabled data-i18n="selectModel">
+                  Select Model
+                </option>
+                <option value="sd15" data-i18n="model_sd15">
+                  Stable Diffusion 1.5 (Free)
+                </option>
+                <option value="sdxl" data-i18n="model_sdxl">
+                  Stable Diffusion XL (Free)
+                </option>
+                <option value="flux" data-i18n="model_flux">
+                  FLUX Free Version
+                </option>
+                <option value="anime" data-i18n="model_anime">
+                  Anime Model (Free)
+                </option>
+                <option value="realistic" data-i18n="model_realistic">
+                  Realistic Model (Free)
+                </option>
+              </select>
+            </div>
+            <div class="selects">
+              <select
+                class="custom-select w-full h-full appearance-none"
+                required
+                id="count-select"
+              >
+                <option value="" selected disabled data-i18n="imageCount">
+                  Image Count
+                </option>
+                <option value="1" data-i18n="count_1">1 Image</option>
+                <option value="2" data-i18n="count_2">2 Images</option>
+                <option value="3" data-i18n="count_3">3 Images</option>
+                <option value="4" data-i18n="count_4">4 Images</option>
+              </select>
+            </div>
+            <div class="selects">
+              <select
+                class="custom-select w-full h-full appearance-none"
+                required
+                id="ratio-select"
+              >
+                <option value="" selected disabled data-i18n="aspectRatio">
+                  Aspect Ratio
+                </option>
+                <option value="1/1" data-i18n="ratio_square">
+                  Square (1:1)
+                </option>
+                <option value="16/9" data-i18n="ratio_landscape">
+                  Landscape (16:9)
+                </option>
+                <option value="9/16" data-i18n="ratio_portrait">
+                  Portrait (9:16)
+                </option>
+              </select>
+            </div>
+            <button class="generate-btn" type="submit">
+              <i class="fa-solid fa-wand-sparkles"></i>
+              <span data-i18n="generate">Generate</span>
+            </button>
+          </div>
+          <div class="gallery-grid"></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Load translations first -->
+    <script src="translations.js"></script>
+    <!-- Then load main script -->
+    <script src="main.js"></script>
+  </body>
+</html>
